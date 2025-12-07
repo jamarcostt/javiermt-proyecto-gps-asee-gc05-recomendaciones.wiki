@@ -16,6 +16,8 @@ Se abordaron dos áreas principales:
 
 ## 2. Normalización de Nomenclatura (Snake Case)
 
+<img width="1059" height="708" alt="Captura de pantalla 2025-12-07 193546" src="https://github.com/user-attachments/assets/0ffb04cb-b11c-4065-866e-018420a066f9" />
+
 En Python la convención recomendada para nombres de variables y
 argumentos es snake_case.\
 Se detectó una mezcla inconsistente con el estilo camelCase (típico de lenguajes como Java o JavaScript). Esta inconsistencia dificulta la lectura y el uso de herramientas de autocompletado. A continuación se detallan las correcciones realizadas en las entidades principales del dominio (Usuario, Artista y Canción).
@@ -113,9 +115,13 @@ def get_track_likes(id_track):
 
 ## 3. Eliminación de f-strings Innecesarios
 
+<img width="1063" height="535" alt="Captura de pantalla 2025-12-07 193556" src="https://github.com/user-attachments/assets/a38ae8ae-10b3-46bf-810b-121f689c1723" />
+
 Se realizó una revisión de las cadenas de registro (logs) y salidas de depuración. Se detectó el uso incorrecto de f-strings (cadenas de formato) en lugares donde no existía interpolación de variables.
 
+Aunque el impacto en rendimiento es marginal, el uso de f"..." sin llaves {} envía una señal confusa al lector del código, sugiriendo que hay datos dinámicos cuando en realidad es un texto estático.
 
+Se eliminó el prefijo f en los siguientes mensajes de depuración para convertirlos en cadenas literales estándar:
 ### Caso 1
 
 **Antes:**
@@ -154,9 +160,13 @@ print("--> [DEBUG] No se encontraron coincidencias por likes (o no hay suficient
 
 ## 4. Conclusión Técnica
 
-Estos cambios:
+<img width="1406" height="188" alt="Captura de pantalla 2025-12-07 193653" src="https://github.com/user-attachments/assets/4581391b-7f95-4491-a548-3a356dd782b3" />
 
--   Mejoran la consistencia en toda la base del código.
--   Reducen posibilidades de errores futuros.
--   Clarifican los logs eliminando f-strings redundantes.
--   Incrementan la mantenibilidad del microservicio.
+<img width="733" height="682" alt="Captura de pantalla 2025-12-07 193728" src="https://github.com/user-attachments/assets/84a65ad2-d134-40bd-b051-174c2b2abab2" />
+
+La refactorización ejecutada proporciona beneficios inmediatos y a largo plazo para el microservicio:
+
+-   **Consistencia Cognitiva:** Al eliminar la mezcla de camelCase y snake_case, el desarrollador no necesita adivinar cómo se escribe una variable.
+-   **Prevención de Errores:** La normalización reduce la probabilidad de errores tipográficos al invocar funciones con argumentos nombrados (kwargs).
+-   **Limpieza de Logs:** La eliminación de f-strings redundantes simplifica la sintaxis y evita distracciones durante la depuración.
+-   **Mantenibilidad:** El código ahora cumple estrictamente con PEP 8, lo que permite la integración fluida con herramientas de análisis estático (linters) en el futuro.
